@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For The Most Amazing Woman - Happy Women's Day My Lola</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:#333;
+overflow-x:hidden;
+}
+
+/* LOCK SCREEN */
+
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff9a9e;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+color:white;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+background:white;
+padding:35px;
+border-radius:15px;
+max-width:700px;
+margin:60px auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+.timeline{
+text-align:left;
+margin-top:25px;
+}
+
+.timeline p{
+margin:10px 0;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63956;
+}
+
+/* LOVE METER */
+
+.meter{
+width:100%;
+background:#ffd6de;
+border-radius:20px;
+height:20px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.meterFill{
+height:100%;
+width:0%;
+background:#ff4d6d;
+transition:width 0.4s;
+}
+
+/* SECRET MESSAGE */
+
+#secret{
+display:none;
+margin-top:20px;
+font-size:18px;
+}
+
+#letter{
+display:none;
+margin-top:25px;
+padding:20px;
+background:#fff0f3;
+border-radius:10px;
+line-height:1.6;
+}
+
+/* FLOATING HEARTS */
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:1;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+color:#ff4d6d;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+/* HEARTS FOLLOW FINGER */
+
+.followHeart{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+animation:fade 1s forwards;
+}
+
+@keyframes fade{
+to{
+opacity:0;
+transform:translateY(-20px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+
+<h1>Private Page 🔒</h1>
+
+<p style="font-size:20px;">Are you Lola?</p>
+
+<div>
+
+<button onclick="enterPage()" style="background:white;color:black;margin-right:10px;">Yes ❤️</button>
+
+<button onclick="notYou()">No</button>
+
+</div>
+
+<p id="wrongText" style="margin-top:20px;"></p>
+
+</div>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>Happy Women's Day My Lola ❤️</h1>
+
+<p>
+Today the world celebrates strong women,
+but today I celebrate one woman in particular.
+<br><br>
+<b>You.</b>
+</p>
+
+<div class="timeline">
+
+<h2>Our Story</h2>
+
+<p>📍 <b>How we met:</b> I can never forget the day I met the most perfect girl I ever met and definitely will ever meet. I'm so happy I sent you that message first my baby. I consider it one of the most important things I did in my life. I absolutely loved our first date baby and I can't wait for the rest to come.</p>
+
+<p>😂 <b>Funniest moment:</b> You're one of the few girls that actually make me laugh from my heart, and that is something I really find rare. Thank you for always making me laugh so hard and smile even harder.</p>
+
+<p>❤️ <b>My favorite thing about you:</b> I don't know what I should write here, because it's asking for my favorite thing about you — but it's definitely not only one thing. I love everything about you: everything you do, everything you say, everything about your looks, absolutely everything my baby girl. I'm grateful every day that I have someone like you.</p>
+
+</div>
+
+<button onclick="loveClick()">Click if you're the most amazing woman</button>
+
+<div class="meter">
+<div class="meterFill" id="loveMeter"></div>
+</div>
+
+<div id="secret">
+
+✨ I knew it was you.
+
+<br><br>
+
+<button onclick="openLetter()">Open your secret letter 💌</button>
+
+</div>
+
+<div id="letter">
+
+Dear Beautiful,
+
+On this day, the world celebrates women —
+their strength, their kindness, and their courage.
+
+And every time I think about those things,
+I think about you.
+
+You inspire me more than you probably realize.
+Your smile, your energy, and the way you care about people.
+
+You make ordinary days feel special.
+
+I'm really lucky to have you in my life,
+and I hope this small page reminds you how amazing you are.
+
+Happy Women's Day.
+
+— your mars ❤️
+
+</div>
+
+</div>
+
+<script>
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,400);
+
+
+/* LOVE METER */
+
+let love=0;
+
+function loveClick(){
+
+if(love<100){
+love+=20;
+document.getElementById("loveMeter").style.width=love+"%";
+}
+
+if(love>=100){
+document.getElementById("secret").style.display="block";
+}
+
+}
+
+
+/* OPEN LETTER */
+
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+
+/* HEARTS FOLLOW FINGER */
+
+function spawnHeart(x,y){
+
+const h=document.createElement("div");
+h.className="followHeart";
+h.innerHTML="❤️";
+h.style.left=x+"px";
+h.style.top=y+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),1000);
+
+}
+
+document.addEventListener("mousemove",(e)=>{
+spawnHeart(e.clientX,e.clientY);
+});
+
+document.addEventListener("touchmove",(e)=>{
+spawnHeart(e.touches[0].clientX,e.touches[0].clientY);
+});
+
+
+/* LOCK SCREEN */
+
+function enterPage(){
+
+document.getElementById("lockScreen").style.display="none";
+
+for(let i=0;i<30;i++){
+
+setTimeout(()=>{
+spawnHeart(
+window.innerWidth/2 + Math.random()*200-100,
+window.innerHeight/2 + Math.random()*200-100
+);
+},i*100);
+
+}
+
+}
+
+function notYou(){
+
+document.getElementById("wrongText").innerText =
+"Sorry 😅 this page is only for Lola.";
+
+}
+
+</script>
+
+</body>
+</html>
